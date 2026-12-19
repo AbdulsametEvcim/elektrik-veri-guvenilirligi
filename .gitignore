@@ -2,3 +2,4 @@
 .env
 data/
 __pycache__/
+.eptr2-tgt
