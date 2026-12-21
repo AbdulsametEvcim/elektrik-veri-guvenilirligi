@@ -61,4 +61,20 @@ Toplayıcı ayrıca GitHub Actions üzerinde çalışır (`.github/workflows/col
 
 ## 🗄️ Veri Arşivi
 
-Çekilen günlük snapshot'lar bu depoya eklenmez. Ham veri, ayrı bir özel (private) depoda günlük klasörler hâlinde arşivlenir. Böylece kod deposu küçük kalır ve verinin zaman içindeki
+Çekilen günlük snapshot'lar bu depoya eklenmez. Ham veri, ayrı bir özel (private) depoda günlük klasörler hâlinde arşivlenir. Böylece kod deposu küçük kalır ve verinin zaman içindeki revizyonları korunur.
+
+## 🚧 Proje Durumu
+
+| Aşama | Durum |
+|---|---|
+| Toplayıcı (`collect.py`), 4 kaynak | ✅ Tamamlandı |
+| GitHub Actions: elle çalıştırma ve özel depoya yazma | ✅ Tamamlandı |
+| GitHub Actions: günlük otomatik toplama | 🔄 Devam ediyor |
+| RT–UEVM fark analizi (SQL) | 🗓️ Planlanan |
+| Bronze / Silver / Gold katmanları | 🗓️ Planlanan |
+| Veri kalitesi kuralları ve testler | 🗓️ Planlanan |
+| Dashboard | 🗓️ Planlanan |
+
+## 🔍 Doğrulama
+
+Toplayıcı çıktısı, 15.10.2024 tarihli veriler için sitedeki ekranla karşılaştırılmıştır: saat 12:00 satırında RT toplamı 29.463,10 ve UEVM toplamı 36.866,70 olarak birebir eşleşir.
