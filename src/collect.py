@@ -14,10 +14,25 @@ TARIHLI = {
     "uevm": "uevm",
     "ren-ul-gen": "lisanssiz",
 }
-BEKLEME_SANIYE = 5  # istekler arası bekleme (siteden engel yememek için)
+BEKLEME_SANIYE = 5     # istekler arası bekleme (siteden engel yememek için)
+DENEME = 3             # her kaynak için en fazla deneme sayısı
+DENEME_BEKLEME = 20    # denemeler arası bekleme (saniye)
+OKUMA_TIMEOUT = 120    # cevap bekleme süresi (saniye)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("collect")
+
+
+def cek(eptr, anahtar, **param):
+    """Hata olursa DENEME kez dener, aralarda bekler."""
+    for deneme in range(1, DENEME + 1):
+        try:
+            return eptr.call(anahtar, read_timeout=OKUMA_TIMEOUT, **param)
+        except Exception as e:
+            log.warning("%s deneme %d/%d başarısız: %s", anahtar, deneme, DENEME, e)
+            if deneme == DENEME:
+                raise
+            time.sleep(DENEME_BEKLEME)
 
 
 def kaydet(df, klasor, ad, snapshot):
@@ -45,7 +60,7 @@ def main():
 
     for anahtar, ad in TARIHLI.items():
         try:
-            df = eptr.call(anahtar, start_date=args.start, end_date=args.end)
+            df = cek(eptr, anahtar, start_date=args.start, end_date=args.end)
             if df is None or len(df) == 0:
                 log.warning("%s: veri boş geldi", ad)
             kaydet(df, klasor, f"{ad}_{args.start}_{args.end}", snapshot)
@@ -55,7 +70,7 @@ def main():
         time.sleep(BEKLEME_SANIYE)
 
     try:
-        df = eptr.call("pp-list")  # santral listesi, tarih almaz
+        df = cek(eptr, "pp-list")  # santral listesi, tarih almaz
         kaydet(df, klasor, "santral_listesi", snapshot)
     except Exception as e:
         log.error("santral_listesi çekilemedi: %s", e)

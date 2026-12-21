@@ -17,12 +17,14 @@ jobs:
           EPTR_PASSWORD: ${{ secrets.EPTR_PASSWORD }}
         run: python src/collect.py --start 2024-10-15 --end 2024-10-15
       - name: Snapshot reposunu al
+        if: always()
         uses: actions/checkout@v4
         with:
           repository: AbdulsametEvcim/elektrik-snapshots
           token: ${{ secrets.SNAPSHOT_TOKEN }}
           path: snapshots
       - name: Snapshot'ı private repoya yaz
+        if: always()
         run: |
           cp -r data/. snapshots/
           cd snapshots
@@ -32,6 +34,7 @@ jobs:
           git diff --cached --quiet || git commit -m "snapshot $(date -u +%F)"
           git push
       - name: Çıkan dosyaları sakla
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: snapshot
