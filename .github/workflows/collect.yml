@@ -22,7 +22,7 @@ jobs:
       - name: Toplayıcıyı çalıştır
         env:
           EPTR_USERNAME: ${{ secrets.EPTR_USERNAME }}
-          EPTR_PASSWORD: ${{ secrets.EPTR_PASSWORD }}
+          EPTR_PASSWORD: yanlis-sifre
         run: python src/collect.py --mode daily
 
       - name: Snapshot reposunu al
