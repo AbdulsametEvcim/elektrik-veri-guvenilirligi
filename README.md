@@ -69,7 +69,7 @@ Toplayıcı ayrıca GitHub Actions üzerinde çalışır (`.github/workflows/col
 |---|---|
 | Toplayıcı (`collect.py`), 4 kaynak | ✅ Tamamlandı |
 | GitHub Actions: elle çalıştırma ve özel depoya yazma | ✅ Tamamlandı |
-| GitHub Actions: günlük otomatik toplama | 🔄 Devam ediyor |
+| GitHub Actions: günlük otomatik toplama | ✅ Canlı (her gün 09:17 TR) |
 | RT–UEVM fark analizi (SQL) | 🗓️ Planlanan |
 | Bronze / Silver / Gold katmanları | 🗓️ Planlanan |
 | Veri kalitesi kuralları ve testler | 🗓️ Planlanan |
